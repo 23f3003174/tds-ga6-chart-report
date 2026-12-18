@@ -1,0 +1,17 @@
+Extraction instructions (GA6 "The chart without a CSV")
+
+Goal: report the exact whole-dollar revenue for all 12 dates (D01-D12) shown on the GA6 Revenue observatory chart.
+
+Steps another agent can follow:
+1. Sign in to the GA6 page in a real browser and wait until question 2 says "Open now".
+2. Click "Open your chart". Note the Assignment ID printed under the title.
+3. The chart shows one week at a time. Use the "Week" dropdown: Week 1 = D01-D06, Week 2 = D07-D12.
+4. For each date, click its date button (or its bar). Below the buttons the page shows "Dxx - USD" and the exact value as a small image of digits (alt text "Exact revenue shown in digits"). The axis is only a rough guide; do not estimate from bar heights.
+5. The digit image is only 96x33 px, so enlarge it before reading, e.g. inject CSS:
+   img[alt="Exact revenue shown in digits"]{position:fixed;top:10px;left:10px;width:384px;height:132px;image-rendering:pixelated;z-index:99999}
+   then take a screenshot / zoom and read the digits (OCR or vision model).
+6. Sanity-check each value against its bar height (0-100k axis).
+7. Write report.json as {"assignment":"<ID>","values":{"D01":n,...,"D12":n}} with integer dollars.
+8. Commit README.md, extract.txt and report.json to a public GitHub repo, then submit the permalink https://github.com/<user>/<repo>/blob/<full commit SHA>/report.json on the GA6 page before the deadline.
+
+Do not publish sign-in links, quiz tokens or student emails.
